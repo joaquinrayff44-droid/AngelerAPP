@@ -1,0 +1,138 @@
+#:import get_color_from_hex kivy.utils.get_color_from_hex
+
+<PantallaPrincipal>:
+    name: "principal"
+
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: app.color_fondo
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # ─────────── CABECERA LIMPIA (SIN BOTÓN DE MENÚ) ───────────
+        BoxLayout:
+            size_hint_y: None
+            height: 65
+            padding: [20, 0]
+            canvas.before:
+                Color:
+                    rgb: get_color_from_hex('#21618C') # Azul Marino
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: "ANGELER NEWS"
+                font_size: '20sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'center' # Título centrado ahora que no hay menú
+                valign: 'middle'
+                text_size: self.size
+
+        # ─────────── BARRA DE BÚSQUEDA ───────────
+        BoxLayout:
+            size_hint_y: None
+            height: 70
+            padding: [15, 10]
+            canvas.before:
+                Color:
+                    rgb: get_color_from_hex('#21618C')
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            BoxLayout:
+                spacing: 0
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+                
+                TextInput:
+                    id: entrada_busqueda
+                    hint_text: "Buscar salud, consejos..."
+                    multiline: False
+                    font_size: '16sp'
+                    background_color: 0,0,0,0
+                    padding: [15, (self.height - self.line_height)/2]
+                    on_text_validate: root.buscar_noticia_especifica(self.text)
+
+                Button:
+                    text: "BUSCAR"
+                    size_hint_x: None
+                    width: 90
+                    font_size: '13sp'
+                    bold: True
+                    background_normal: ""
+                    background_color: 0,0,0,0
+                    color: get_color_from_hex('#21618C')
+                    on_release: root.buscar_noticia_especifica(entrada_busqueda.text)
+
+        # ─────────── CUERPO DE CONTENIDO ───────────
+        Label:
+            text: "NOTICIAS Y BIENESTAR"
+            size_hint_y: None
+            height: 40
+            color: 0.4, 0.4, 0.4, 1
+            bold: True
+            font_size: '14sp'
+            halign: 'left'
+            text_size: self.width - 40, None
+
+        ScrollView:
+            do_scroll_x: False
+            BoxLayout:
+                id: contenedor_noticias
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 12
+                padding: [15, 5, 15, 15]
+
+        # ─────────── BARRA INFERIOR (SOLO 3 BOTONES) ───────────
+        BoxLayout:
+            size_hint_y: None
+            height: 65
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: 0, 0, 0, 0.05
+                Line:
+                    points: [self.x, self.y + self.height, self.x + self.width, self.y + self.height]
+                    width: 1.2
+
+            Button:
+                text: 'Inicio'
+                background_color: 0,0,0,0
+                color: get_color_from_hex('#21618C')
+                bold: True
+                on_release: root.navegar_a("principal")
+
+            Button:
+                text: 'Calendario'
+                background_color: 0,0,0,0
+                color: get_color_from_hex('#21618C')
+                on_release: root.navegar_a("calendario")
+
+            Button:
+                text: 'Perfil'
+                background_color: 0,0,0,0
+                color: get_color_from_hex('#21618C')
+                on_release: root.navegar_a("perfil")
+
+            Button:
+                text: 'Configuracion'
+                background_color: 0,0,0,0
+                color: get_color_from_hex('#21618C')
+                on_release: root.navegar_a("configuracion")

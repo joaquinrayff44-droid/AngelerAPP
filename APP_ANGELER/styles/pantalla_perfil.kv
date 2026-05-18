@@ -1,0 +1,190 @@
+#:import get_color_from_hex kivy.utils.get_color_from_hex
+
+<PantallaPerfil>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: app.color_fondo
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # --- CABECERA SUPERIOR (Azul Marino) ---
+        BoxLayout:
+            size_hint_y: None
+            height: 65
+            padding: [10, 0]
+            canvas.before:
+                Color:
+                    rgb: get_color_from_hex('#21618C')
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            
+            Button:
+                text: "< Volver"
+                size_hint_x: None
+                width: 100
+                background_color: 0,0,0,0
+                bold: True
+                font_size: '17sp'
+                color: 1, 1, 1, 1
+                on_release: root.volver()
+            
+            Label:
+                text: "MI PERFIL"
+                bold: True
+                font_size: '20sp'
+                color: 1, 1, 1, 1
+            
+            Widget:
+                size_hint_x: None
+                width: 100
+
+        ScrollView:
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [25, 30]
+                spacing: 20
+                size_hint_y: None
+                height: self.minimum_height
+
+                # --- SECCIÓN DEL AVATAR (Muestra tu foto real) ---
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 180
+                    spacing: 10
+                    
+                    RelativeLayout:
+                        size_hint: None, None
+                        size: 130, 130
+                        pos_hint: {'center_x': 0.5}
+                        
+                        # Círculo turquesa de fondo / Borde decorativo
+                        canvas.before:
+                            Color:
+                                rgb: get_color_from_hex('#A2F1F1')
+                            Ellipse:
+                                pos: 0, 0
+                                size: 130, 130
+
+                        # Inicial del usuario (se ve mientras la foto carga)
+                        Label:
+                            id: inicial_avatar
+                            text: "U"
+                            font_size: '55sp'
+                            bold: True
+                            color: get_color_from_hex('#154360')
+                            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+                        # LA FOTO REAL DE GOOGLE
+                        AsyncImage:
+                            id: foto_google
+                            source: "" # Se llena automáticamente desde el .py
+                            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                            size_hint: None, None
+                            size: 130, 130
+                            allow_stretch: True
+                            # Este código recorta la foto en forma circular
+                            canvas.before:
+                                StencilPush
+                                Ellipse:
+                                    pos: self.pos
+                                    size: self.size
+                                StencilUse
+                            canvas.after:
+                                StencilUnUse
+                                StencilPop
+
+                    Label:
+                        id: nombre_usuario
+                        text: "Nombre de Usuario"
+                        font_size: '26sp'
+                        bold: True
+                        color: get_color_from_hex('#154360')
+                    
+                    Label:
+                        id: email_usuario
+                        text: "usuario@ejemplo.com" # <--- Aquí saldrá tu correo real
+                        font_size: '16sp'
+                        color: 0.5, 0.5, 0.5, 1
+
+                # --- TARJETA DE DETALLES DE CUENTA ---
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 160
+                    padding: 20
+                    spacing: 12
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [20]
+                        Color:
+                            rgba: 0, 0, 0, 0.05
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, 20)
+                            width: 1.2
+
+                    Label:
+                        text: "Información de la Cuenta"
+                        bold: True
+                        color: get_color_from_hex('#21618C')
+                        halign: 'left'
+                        text_size: self.size
+                        font_size: '18sp'
+
+                    BoxLayout:
+                        spacing: 10
+                        Label:
+                            text: "Estado:"
+                            color: 0.4, 0.4, 0.4, 1
+                            halign: 'left'
+                            text_size: self.size
+                        Label:
+                            text: "Conectado vía Google"
+                            bold: True
+                            color: 0.1, 0.7, 0.3, 1 # Verde "vivo"
+                            halign: 'left'
+                            text_size: self.size
+
+                    BoxLayout:
+                        spacing: 10
+                        Label:
+                            text: "Sincronización:"
+                            color: 0.4, 0.4, 0.4, 1
+                            halign: 'left'
+                            text_size: self.size
+                        Label:
+                            text: "Calendario Activo"
+                            color: 0.2, 0.2, 0.2, 1
+                            halign: 'left'
+                            text_size: self.size
+
+                Widget:
+                    size_hint_y: None
+                    height: 20
+
+                # --- BOTÓN CERRAR SESIÓN (Rojo vibrante) ---
+                Button:
+                    text: "CERRAR SESIÓN"
+                    size_hint_y: None
+                    height: 60
+                    background_normal: ''
+                    background_color: get_color_from_hex('#E74C3C')
+                    color: 1, 1, 1, 1
+                    bold: True
+                    font_size: '18sp'
+                    on_release: root.cerrar_sesion()
+                    canvas.before:
+                        Color:
+                            rgba: 0, 0, 0, 0.15
+                        RoundedRectangle:
+                            pos: self.x + 2, self.y - 3
+                            size: self.width, self.height
+                            radius: [15]

@@ -1,0 +1,128 @@
+<PantallaCalendario>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 15
+        spacing: 10
+        canvas.before:
+            Color:
+                rgba: app.color_fondo
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # --- CABECERA ---
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            spacing: 10
+            Button:
+                text: '<'
+                size_hint_x: None
+                width: 60
+                font_size: '24sp'
+                bold: True
+                background_normal: ''
+                background_color: 0.1, 0.33, 0.6, 1
+                on_release: root.mes_anterior()
+            Label:
+                id: mes_actual
+                text: 'Cargando Mes...'
+                font_size: '22sp'
+                bold: True
+                color: 0, 0, 0, 1
+            Button:
+                text: 'Volver'
+                size_hint_x: None
+                width: 90
+                background_normal: ''
+                background_color: 0.8, 0.3, 0.3, 1 
+                on_release: root.ir_a_principal()
+            Button:
+                text: '>'
+                size_hint_x: None
+                width: 60
+                font_size: '24sp'
+                bold: True
+                background_normal: ''
+                background_color: 0.1, 0.33, 0.6, 1
+                on_release: root.siguiente_mes()
+
+        # --- GRID DE DÍAS ---
+        GridLayout:
+            id: grid_dias
+            cols: 7
+            size_hint_y: None
+            height: 280
+            spacing: 2 
+
+        # --- ENTRADA DE DATOS ---
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: 150
+            spacing: 8
+            padding: [0, 5]
+
+            Label:
+                id: dia_seleccionado
+                text: 'Selecciona un día'
+                color: 0.1, 0.3, 0.5, 1
+                bold: True
+
+            BoxLayout:
+                orientation: 'horizontal'
+                spacing: 10
+                size_hint_y: None
+                height: 50
+                TextInput:
+                    id: nuevo_evento_input
+                    hint_text: "Cita (ej: Dentista)"
+                    multiline: False
+                    font_size: '17sp'
+                    size_hint_x: 0.7
+                    padding: [10, 12]
+                TextInput:
+                    id: hora_evento_input
+                    hint_text: "15:30"
+                    multiline: False
+                    font_size: '17sp'
+                    size_hint_x: 0.3
+                    halign: 'center'
+                    padding: [5, 12]
+
+            Button:
+                text: 'GUARDAR RECORDATORIO'
+                size_hint_y: None
+                height: 50
+                background_normal: ''
+                background_color: 0.1, 0.6, 0.3, 1 # Verde original
+                bold: True
+                font_size: '17sp'
+                on_release: root.crear_evento_nuevo(nuevo_evento_input.text, hora_evento_input.text)
+
+        # --- LISTA DE EVENTOS ---
+        Label:
+            text: "Eventos programados:"
+            size_hint_y: None
+            height: 25
+            halign: 'left'
+            text_size: self.width, None
+            color: 0.3, 0.3, 0.3, 1
+            bold: True
+
+        ScrollView:
+            canvas.before:
+                Color:
+                    rgb: 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+            
+            BoxLayout:
+                id: eventos_contenedor
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                padding: [15, 15]
+                spacing: 10

@@ -1,0 +1,139 @@
+#:import get_color_from_hex kivy.utils.get_color_from_hex
+
+<PantallaConfiguracion>:
+    BoxLayout:
+        orientation: 'vertical'
+        canvas.before:
+            Color:
+                rgba: app.color_fondo  # Fondo dinámico (cambia con el switch)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # --- CABECERA (Azul Marino fijo para mantener identidad) ---
+        BoxLayout:
+            size_hint_y: None
+            height: 65
+            padding: [10, 0]
+            canvas.before:
+                Color:
+                    rgb: get_color_from_hex('#21618C')
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            
+            Button:
+                text: "← Volver"
+                size_hint_x: None
+                width: 100
+                background_color: 0,0,0,0
+                bold: True
+                color: 1, 1, 1, 1
+                on_release: root.volver()
+            
+            Label:
+                text: "AJUSTES"
+                bold: True
+                font_size: '20sp'
+                color: 1, 1, 1, 1
+            
+            Widget:
+                size_hint_x: None
+                width: 100
+
+        ScrollView:
+            BoxLayout:
+                orientation: 'vertical'
+                padding: [20, 20]
+                spacing: 15
+                size_hint_y: None
+                height: self.minimum_height
+
+                # --- SECCIÓN: PREFERENCIAS ---
+                Label:
+                    text: "PREFERENCIAS DE LA APP"
+                    color: app.color_texto
+                    bold: True
+                    font_size: '14sp'
+                    size_hint_y: None
+                    height: 30
+                    halign: 'left'
+                    text_size: self.size
+
+                # Tarjeta de Opciones (Cambia de blanco a gris oscuro)
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: 180
+                    padding: 20
+                    spacing: 15
+                    canvas.before:
+                        Color:
+                            rgba: app.color_tarjeta
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [15]
+
+                    # --- OPCIÓN: MODO OSCURO ---
+                    BoxLayout:
+                        Label:
+                            text: "Modo Oscuro"
+                            color: app.color_texto
+                            halign: 'left'
+                            text_size: self.size
+                        Switch:
+                            active: False
+                            on_active: root.al_cambiar_modo_oscuro(self, self.active)
+
+                    # --- OPCIÓN: NOTIFICACIONES ---
+                    BoxLayout:
+                        Label:
+                            text: "Notificaciones de salud"
+                            color: app.color_texto
+                            halign: 'left'
+                            text_size: self.size
+                        Switch:
+                            active: True
+                            on_active: root.cambiar_notificaciones(self, self.active)
+
+                    # --- OPCIÓN: CALENDARIO ---
+                    BoxLayout:
+                        Label:
+                            text: "Sincronizar Google"
+                            color: app.color_texto
+                            halign: 'left'
+                            text_size: self.size
+                        Switch:
+                            active: True
+
+                Widget:
+                    size_hint_y: None
+                    height: 20
+
+                # --- SECCIÓN: SOPORTE (Botones adaptables) ---
+                Button:
+                    text: "Centro de Ayuda"
+                    size_hint_y: None
+                    height: 55
+                    background_normal: ''
+                    background_color: app.color_tarjeta
+                    color: get_color_from_hex('#21618C') if app.color_tarjeta == [1,1,1,1] else [1,1,1,1]
+                    canvas.before:
+                        Color:
+                            rgba: 0, 0, 0, 0.1
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, 12)
+
+                Button:
+                    text: "Políticas de Privacidad"
+                    size_hint_y: None
+                    height: 55
+                    background_normal: ''
+                    background_color: app.color_tarjeta
+                    color: get_color_from_hex('#21618C') if app.color_tarjeta == [1,1,1,1] else [1,1,1,1]
+                    canvas.before:
+                        Color:
+                            rgba: 0, 0, 0, 0.1
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, 12)

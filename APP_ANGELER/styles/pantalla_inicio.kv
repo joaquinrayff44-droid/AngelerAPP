@@ -1,0 +1,83 @@
+<PantallaInicio>:
+    name: "inicio"
+
+    FloatLayout:
+        # --- FONDO GENERAL ---
+        canvas.before:
+            Color:
+                rgba: 0.73, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # --- LOGOTIPO CENTRAL (CÍRCULO Y TEXTO) ---
+        Widget:
+            id: circle
+            pos_hint: {'center_x': 0.5, 'center_y': 0.55}
+            size_hint: None, None
+            size: min(root.width, root.height) * 0.55, min(root.width, root.height) * 0.55
+
+            canvas.before:
+                # Sombra suave del círculo
+                Color:
+                    rgba: 0.8, 0.95, 1, 0.5
+                Ellipse:
+                    pos: self.pos
+                    size: self.size
+
+                # Media luna rosa (Superior)
+                Color:
+                    rgba: 1, 0.4, 0.8, 0.7
+                Line:
+                    ellipse: self.x, self.y, self.width, self.height, 0, 180
+                    width: 5
+
+                # Media luna azul (Inferior)
+                Color:
+                    rgba: 0.2, 0.7, 1, 0.7
+                Line:
+                    ellipse: self.x, self.y, self.width, self.height, 180, 360
+                    width: 5
+
+        Label:
+            text: "ANGELER"
+            font_size: min(root.width, root.height) * 0.10
+            color: 0.102, 0.329, 0.600, 1
+            bold: True
+            pos_hint: {'center_x': 0.5, 'center_y': 0.55}
+            size_hint: None, None
+            size: self.texture_size
+
+        # --- BOTONES DE ACCIÓN ---
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint: 0.8, None
+            height: 80  # Altura reducida ya que solo hay un botón
+            spacing: 15
+            pos_hint: {'center_x': 0.5, 'y': 0.12}
+
+            # BOTÓN INICIAR SESIÓN
+            Button:
+                text: "INICIAR SESIÓN"
+                font_size: 20
+                size_hint_y: None
+                height: 60
+                background_normal: ""
+                background_color: 0, 0, 0, 0
+                on_release: root.ir_login()
+
+                canvas.before:
+                    # Sombra del botón
+                    Color:
+                        rgba: 0.1, 0.25, 0.5, 0.3
+                    RoundedRectangle:
+                        pos: self.x, self.y - 4
+                        size: self.size
+                        radius: [15]
+                    # Cuerpo del botón (Azul)
+                    Color:
+                        rgba: 0.102, 0.329, 0.600, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [15]

@@ -1,0 +1,141 @@
+#:import get_color_from_hex kivy.utils.get_color_from_hex
+
+<PantallaLogin>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: [30, 50]
+        spacing: 15
+        canvas.before:
+            Color:
+                rgb: 1, 1, 1  # Fondo blanco puro como en la imagen
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # --- TÍTULO ---
+        Label:
+            text: "Iniciar Sesión"
+            font_size: '34sp'
+            bold: True
+            color: get_color_from_hex('#21618C')  # Azul marino
+            size_hint_y: None
+            height: 100
+
+        # --- CAMPO E-MAIL ---
+        TextInput:
+            id: correo
+            hint_text: "E-mail"
+            multiline: False
+            size_hint_y: None
+            height: 55
+            font_size: '18sp'
+            padding: [15, 15]
+            on_text: root.validar_campos()
+            background_normal: ''
+            background_active: ''
+            canvas.after:
+                Color:
+                    rgba: 0.8, 0.8, 0.8, 1
+                Line:
+                    rounded_rectangle: (self.x, self.y, self.width, self.height, 12)
+                    width: 1.1
+
+        # --- CAMPO CONTRASEÑA ---
+        RelativeLayout:
+            size_hint_y: None
+            height: 55
+            TextInput:
+                id: contrasena
+                hint_text: "Contraseña"
+                password: True
+                multiline: False
+                size_hint_y: None
+                height: 55
+                font_size: '18sp'
+                padding: [15, 15, 50, 15]
+                on_text: root.validar_campos()
+                background_normal: ''
+                background_active: ''
+                canvas.after:
+                    Color:
+                        rgba: 0.8, 0.8, 0.8, 1
+                    Line:
+                        rounded_rectangle: (self.x, self.y, self.width, self.height, 12)
+                        width: 1.1
+            
+            Button:
+                id: btn_toggle
+                text: "Ver"
+                size_hint: (None, None)
+                size: (40, 55)
+                pos_hint: {'right': 1, 'center_y': 0.5}
+                background_color: (0,0,0,0)
+                color: get_color_from_hex('#21618C')
+                on_release: root.toggle_password()
+
+        # --- OPCIONES EXTRAS ---
+        BoxLayout:
+            size_hint_y: None
+            height: 30
+            CheckBox:
+                size_hint_x: None
+                width: 30
+            Label:
+                text: "Recordarme"
+                color: 0.5, 0.5, 0.5, 1
+                halign: 'left'
+                text_size: self.size
+            Button:
+                text: "¿Olvidaste tu contraseña?"
+                background_color: (0,0,0,0)
+                color: get_color_from_hex('#2E86C1')
+                font_size: '16sp'
+                bold: True
+                halign: 'right'
+                text_size: self.size
+
+        # --- BOTÓN PRINCIPAL (TURQUESA) ---
+        Button:
+            id: btn_login_manual
+            text: "Iniciar Sesión"
+            size_hint_y: None
+            height: 65
+            background_normal: ''
+            background_color: get_color_from_hex('#A2F1F1') # Celeste de la imagen
+            color: 0, 0, 0, 1
+            bold: True
+            font_size: '20sp'
+            disabled: True
+            opacity: 0.6
+            on_release: root.login_manual()
+            canvas.before:
+                Color:
+                    rgba: (0,0,0,0.1)
+                RoundedRectangle:
+                    pos: self.x, self.y - 2
+                    size: self.width, self.height
+                    radius: [15]
+
+        Label:
+            text: "o"
+            color: 0.6, 0.6, 0.6, 1
+            size_hint_y: None
+            height: 40
+
+        # --- BOTONES SOCIALES ---
+        Button:
+            text: "Google"
+            size_hint_y: None
+            height: 50
+            font_size: '18sp'  
+            bold: True
+            background_normal: ''
+            background_color: get_color_from_hex('#A2F1F1')
+            color: 0.3, 0.3, 0.3, 1
+            on_release: root.iniciar_sesion_google()
+            canvas.after:
+                Color:
+                    rgba: 0.9, 0.9, 0.9, 1
+                Line:
+                    rounded_rectangle: (self.x, self.y, self.width, self.height, 8)
+                    width: 1
